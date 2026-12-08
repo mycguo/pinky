@@ -2,6 +2,31 @@
 
 Pinky 每个版本给用户带来了哪些变化，最新的在最前面。版本号是发布当天的日期（Asia/Shanghai 时区）加上当天的序号：2026.1107.2 是 2026 年 11 月 7 日的第二个版本。还没发布的说明先放在“Unreleased”下面，由下一个版本带走。英文版见 [CHANGELOG.md](CHANGELOG.md)；发布流程见 [docs/RELEASING.md](docs/RELEASING.md)。
 
+## 2026.1208.9 (2026-12-08)
+
+- 用 fnm 或 nvm 装的 Node 版本里的智能体命令（比如 `claude`、`codex`），Pinky 现在能在更多位置找到：fnm 现在用的 `~/.local/share/fnm`、fnm 以前在 macOS 上用的 `~/Library/Application Support/fnm`，以及 `~/.config/nvm`。shell 的 PATH 里没有这个命令时，Pinky 会去这些地方找。
+
+## 2026.1208.8 (2026-12-08)
+
+- 用 nvm 或 fnm 装了多个 Node 版本时，Pinky 现在先在最新的版本里找智能体的命令（比如 `claude`、`codex`）。以前旧版本可能排在前面，比如 v20.9.0 排在 v20.18.0 前面。感谢 @RubberDuck-OpenSourceTeam。
+
+## 2026.1208.7 (2026-12-08)
+
+- 英文界面下，新智能体首次连接时的询问卡片现在用平常的话说明允许后它能做什么，不再显示 “everything access” 这样的写法。
+- 允许新智能体时如果选了更小的范围（比如只读），之后的确认不会再说它可以使用所有应用。
+
+## 2026.1208.6 (2026-12-08)
+
+- Android 手机上的 Pinky 现在可以让在这台手机上运行的智能体（例如 Termux 中的 Claude Code）使用手机：开启「设置 › 本机上的智能体 › 允许智能体连接」，再把「复制 Claude Code 命令」复制的命令粘贴到 Termux 里。每个新智能体首次连接前 Pinky 都会询问你，你的规则和审批同样适用。还没在真机上试过。感谢 @Alexisflore。
+
+## 2026.1208.5 (2026-12-08)
+
+- 有些 Xcode 版本（比如 Xcode 27.3）列出用数据线或 Wi-Fi 连接的 iPhone 时会缺少部分信息，以前安装 iPhone 上的 Pinky 会因此找不到已配对的 iPhone，现在不会了。感谢 @mycguo。
+
+## 2026.1208.4 (2026-12-08)
+
+- Pinky 没有运行时，`pinky devices` 现在只说一次这台电脑缺少哪些 iPhone 需要的软件，不会再以日志行的形式重复一遍；其他写给 Pinky 日志的信息也不再显示，只保留警告。感谢 @6moran。
+
 ## 2026.1208.3 (2026-12-08)
 
 - 在 iPhone 上，启动 App、输入文字、每步之后等待屏幕稳定，都不用再等 Pinky 同时进行的截图完成，比如为「活动」保存的截图；通过 Wi-Fi 截一张图可能要好几秒。
